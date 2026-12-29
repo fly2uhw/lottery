@@ -68,7 +68,7 @@
     </div>
 
     <div class="card">
-      <div class="q">5. 기타 의견 (하시고 싶은 말씀)<span class="req">*</span></div>
+      <div class="q">5. 기타 의견 (하시고 싶은 말씀)</div>
       <textarea id="opinion" maxlength="500"></textarea>
     </div>
 
@@ -174,7 +174,6 @@ $('submitBtn').addEventListener('click',function(){
   if(!name) return err.textContent='이름을 입력해 주세요.';
   if(!consent) return err.textContent='개인정보 활용 동의 여부를 선택해 주세요.';
   if(consent!=='동의') return err.textContent='개인정보 활용에 동의하셔야 추첨에 참여할 수 있습니다.';
-  if(!$('opinion').value.trim()) return err.textContent='기타 의견을 입력해 주세요.';
   if(!/^01[016789]\d{7,8}$/.test(phone.replace(/\D/g,''))) return err.textContent='전화번호를 올바르게 입력해 주세요.';
   const btn=this; btn.disabled=true; btn.textContent='처리 중...';
   apiPost({action:'submit', data:{role:role,name:name,consent:consent,phone:phone,opinion:$('opinion').value}})
